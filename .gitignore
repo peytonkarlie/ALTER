@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+*.so
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# Model weights and large binary files
+*.pth
+*.bin
+*.safetensors
+*.pt
+
+# Outputs
+outputs/
+results/
+*.log
+
+# MonAI cache
+/tmp/alter_cache_*/
+
+# Tooling
+.ccw/
+.workflow/
+*.swp
+.DS_Store
