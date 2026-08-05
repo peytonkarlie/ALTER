@@ -3,7 +3,7 @@
 
 ## Overview
 
-Our framework grounds report generation for the current CT examination in the patient's prior study, turning region-level interval evidence into explicit guidance for the language model and outperforming methods that treat each scan in isolation.
+ALTER is a framework for longitudinal 3D CT report generation that jointly models multimodal prior context, anatomically localized interval evidence, and current abnormality states.
 
 <p align="center">
   <img src="./figures/framework.png" alt="ALTER Framework" width="90%"/>
@@ -18,7 +18,7 @@ We incorporate the prior CT volume and its report to establish historical contex
 Each current anatomical region retrieves its own historical proxy from a single shared encoding of the prior volume, rather than comparing against a globally averaged history. The current-minus-proxy difference is compressed into an explicit change token that is appended to the region's feature sequence, giving the decoder localized interval evidence for that region.
 
 ### 3. Interval Change Fusion
-Interval changes are often distributed across several anatomical regions, which complicates a coherent assessment of the overall longitudinal state. We combine the predicted abnormality states of the current examination with the region-distributed differences from the previous stage and convert the joint representation into change-aware soft prompts prepended to the language model input. When no prior examination exists, the model falls back to single-scan generation.
+Interval changes are often distributed across several anatomical regions, which complicates a coherent assessment of the overall longitudinal state. We combine the predicted abnormality states of the current examination with the region-distributed differences from the previous stage and convert the joint representation into change-aware soft prompts prepended to the language model input.
 
 
 ## Project Structure
@@ -54,9 +54,9 @@ ALTER/
 
 ## Dataset
 
-[**RadGenome-ChestCT**](https://huggingface.co/datasets/RadGenome/RadGenome-ChestCT) is the primary benchmark. Derived from CT-RATE, it provides anatomical region masks and region-grounded descriptions, which makes it suitable for region-aware report generation and for stratifying results by prior availability. Access requires a PhysioNet data-use agreement.
+[**RadGenome-ChestCT**](https://huggingface.co/datasets/RadGenome/RadGenome-ChestCT) is the primary benchmark. Derived from CT-RATE, it provides anatomical region masks and region-grounded descriptions, which makes it suitable for region-aware report generation and for stratifying results by prior availability. 
 
-[**CTRG-Chest-548K**](https://github.com/tangyuhao2016/CTRG) is an independent Chinese-language chest CT corpus used to check robustness across datasets and reporting styles. Its original reports are free-form, so they are processed into anatomy-specific descriptions to match the same regional reporting interface before training and evaluation. No matched prior examination is available under this pairing protocol, so this benchmark measures report quality without historical information.
+[**CTRG-Chest-548K**](https://github.com/tangyuhao2016/CTRG) is an independent Chinese-language chest CT corpus used to check robustness across datasets and reporting styles.
 
 
 ## Usage
