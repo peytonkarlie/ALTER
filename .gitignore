@@ -18,17 +18,26 @@ venv/
 *.bin
 *.safetensors
 *.pt
+*.ckpt
 
 # Outputs
 outputs/
 results/
 *.log
+wandb/
 
 # MonAI cache
 /tmp/alter_cache_*/
 
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
 # Tooling
 .ccw/
 .workflow/
-*.swp
-.DS_Store
